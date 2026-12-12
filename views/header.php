@@ -44,12 +44,29 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
                             <a class="nav-link <?= $currentPage === 'categories.php' ? 'active' : '' ?>" href="categories.php">Categories</a>
                         </li>
                     </ul>
-                    <div class="d-flex align-items-center gap-3">
-                        <span class="navbar-text text-light">
-                            Hi, <?= htmlspecialchars(currentUserName($pdo ?? null), ENT_QUOTES, 'UTF-8') ?>
-                        </span>
-                        <a class="btn btn-outline-light btn-sm" href="logout.php">Logout</a>
-                    </div>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a
+                                class="nav-link dropdown-toggle text-light <?= $currentPage === 'settings.php' ? 'active' : '' ?>"
+                                href="#"
+                                id="userMenuDropdown"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                Hi, <?= htmlspecialchars(currentUserName($pdo ?? null), ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuDropdown">
+                                <li>
+                                    <a class="dropdown-item <?= $currentPage === 'settings.php' ? 'active' : '' ?>" href="settings.php">Settings</a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="logout.php">Logout</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
                 </div>
             <?php endif; ?>
         </div>
