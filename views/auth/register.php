@@ -2,15 +2,9 @@
 /** @var string $csrfToken */
 /** @var array<int, string> $errors */
 /** @var array{name?: string, email?: string} $old */
+$pageTitle = 'Register - Expense Tracker';
+require __DIR__ . '/../header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Expense Tracker</title>
-</head>
-<body>
     <h2>Create Account</h2>
 
     <?php if (!empty($errors)) { ?>
@@ -77,5 +71,4 @@
     </form>
      <p>Already have an account? <a href="login.php">Login here</a></p>
     
-</body>
-</html>
+<?php require __DIR__ . '/../footer.php'; ?>

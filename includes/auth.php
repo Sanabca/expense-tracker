@@ -28,3 +28,23 @@ function currentUserId(): ?int
 {
     return isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
 }
+
+function currentUserName(?PDO $pdo = null): string
+{
+    if (!empty($_SESSION['user_name'])) {
+        return (string) $_SESSION['user_name'];
+    }
+
+    $userId = currentUserId();
+    if ($userId !== null && $pdo !== null) {
+        $stmt = $pdo->prepare('SELECT name FROM users WHERE id = :id');
+        $stmt->execute(['id' => $userId]);
+        $name = $stmt->fetchColumn();
+        if (is_string($name) && $name !== '') {
+            $_SESSION['user_name'] = $name;
+            return $name;
+        }
+    }
+
+    return 'User';
+}

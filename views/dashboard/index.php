@@ -10,21 +10,9 @@
 /** @var float $allTimeBalance */
 /** @var array<int, array{category_name: string, total: string}> $categoryBreakdown */
 /** @var array<int, array{id: int, type: string, amount: string, description: ?string, transaction_date: string, category_name: string}> $recentTransactions */
+$pageTitle = 'Dashboard - Expense Tracker';
+require __DIR__ . '/../header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Expense Tracker</title>
-</head>
-<body>
-    <nav>
-        <a href="index.php">Dashboard</a> |
-        <a href="transactions.php">Transactions</a> |
-        <a href="categories.php">Categories</a> |
-        <a href="logout.php">Logout</a>
-    </nav>
 
     <h2>Welcome, <?= htmlspecialchars($userName, ENT_QUOTES, 'UTF-8') ?></h2>
 
@@ -129,5 +117,4 @@
         </table>
         <p><a href="transactions.php">View all transactions</a></p>
     <?php endif; ?>
-</body>
-</html>
+<?php require __DIR__ . '/../footer.php'; ?>

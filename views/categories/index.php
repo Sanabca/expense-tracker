@@ -3,21 +3,9 @@
 /** @var array<int, string> $errors */
 /** @var ?string $flashSuccess */
 /** @var array<int, array{id: int, name: string, user_id: int, type: string, created_at: string}> $categories */
+$pageTitle = 'Categories - Expense Tracker';
+require __DIR__ . '/../header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Categories - Expense Tracker</title>
-</head>
-<body>
-    <nav>
-        <a href="index.php">Dashboard</a> |
-        <a href="transactions.php">Transactions</a> |
-        <a href="categories.php">Categories</a> |
-        <a href="logout.php">Logout</a>
-    </nav>
 
     <h2>Categories</h2>
 
@@ -72,5 +60,4 @@
             </tbody>
         </table>
     <?php endif; ?>
-</body>
-</html>
+<?php require __DIR__ . '/../footer.php'; ?>

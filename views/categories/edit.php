@@ -3,21 +3,9 @@
 /** @var array<int, string> $errors */
 /** @var array{name: string, type: string} $old */
 /** @var int $categoryId */
+$pageTitle = 'Edit Category - Expense Tracker';
+require __DIR__ . '/../header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Category - Expense Tracker</title>
-</head>
-<body>
-    <nav>
-        <a href="index.php">Dashboard</a> |
-        <a href="transactions.php">Transactions</a> |
-        <a href="categories.php">Categories</a> |
-        <a href="logout.php">Logout</a>
-    </nav>
 
     <h2>Edit Category</h2>
 
@@ -57,5 +45,4 @@
         <button type="submit">Update Category</button>
         <a href="categories.php">Cancel</a>
     </form>
-</body>
-</html>
+<?php require __DIR__ . '/../footer.php'; ?>

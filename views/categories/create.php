@@ -2,21 +2,9 @@
 /** @var string $csrfToken */
 /** @var array<int, string> $errors */
 /** @var array{name: string, type: string} $old */
+$pageTitle = 'Add Category - Expense Tracker';
+require __DIR__ . '/../header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Category - Expense Tracker</title>
-</head>
-<body>
-    <nav>
-        <a href="index.php">Dashboard</a> |
-        <a href="transactions.php">Transactions</a> |
-        <a href="categories.php">Categories</a> |
-        <a href="logout.php">Logout</a>
-    </nav>
 
     <h2>Add Category</h2>
 
@@ -57,5 +45,4 @@
         <button type="submit">Add Category</button>
         <a href="categories.php">Cancel</a>
     </form>
-</body>
-</html>
+<?php require __DIR__ . '/../footer.php'; ?>
