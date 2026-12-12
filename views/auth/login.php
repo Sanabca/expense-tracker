@@ -1,3 +1,8 @@
+<?php
+/** @var string $csrfToken */
+/** @var array<int, string> $errors */
+/** @var array{email?: string} $old */
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

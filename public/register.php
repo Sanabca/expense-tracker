@@ -7,8 +7,11 @@ requireGuest();
 
 $csrfToken = csrfToken();
 
-
 $errors = [];
+$old = [
+    'name'  => '',
+    'email' => '',
+];
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $token            = $_POST['csrf_token'] ?? null;
@@ -16,6 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';
+
+    $old['name']  = $name;
+    $old['email'] = $email;
 
     if (!verifyCsrfToken($token)) {
         $errors[] = "Invalid CSRF token.";

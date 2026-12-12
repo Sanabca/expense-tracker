@@ -1,23 +1,21 @@
 <?php
 
+require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/csrf.php';
 
+requireGuest();
+
 $csrfToken = csrfToken();
-
-$db  = 'expense_tracker';
-$host = '127.0.0.1';
-$username = 'root';
-$pass = '';
-
-$dsn = "mysql:host={$host};dbname={$db};charset=utf8mb4";
-$pdo = new PDO($dsn, $username, $pass);
-
+$errors = [];
+$old = ['email' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = $_POST['csrf_token'] ?? null;
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
+
+    $old['email'] = $email;
     
     if (!verifyCsrfToken($token)) {
         $errors[] = "Invalid CSRF token.";
@@ -43,12 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
-            $errors[] =  "Logged in";
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = (int) $user['id'];
+
+            header('Location: index.php');
+            exit;
         } else {
-            $errors[] =  "Invalid email or password.";
+            $errors[] = "Invalid email or password.";
         }
-    } else {
-        $errors[] =  "Something went wrong";
     }
 }
 
