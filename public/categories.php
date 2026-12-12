@@ -153,11 +153,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$id) {
             $errors[] = 'Invalid category ID.';
         } else {
-            $stmt = $pdo->prepare('DELETE FROM categories WHERE id = :id AND user_id = :user_id');
-            $stmt->execute(['id' => $id, 'user_id' => $userId]);
-            $_SESSION['flash_success'] = 'Category deleted successfully.';
-            header('Location: categories.php');
-            exit;
+            try {
+                $stmt = $pdo->prepare('DELETE FROM categories WHERE id = :id AND user_id = :user_id');
+                $stmt->execute(['id' => $id, 'user_id' => $userId]);
+                $_SESSION['flash_success'] = 'Category deleted successfully.';
+                header('Location: categories.php');
+                exit;
+            } catch (PDOException $e) {
+                if ($e->getCode() === '23000') {
+                    $errors[] = 'Cannot delete this category because it is used by existing transactions.';
+                } else {
+                    throw $e;
+                }
+            }
         }
     } else {
         $errors[] = 'Invalid action.';

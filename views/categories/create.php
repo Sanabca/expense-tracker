@@ -13,6 +13,7 @@
 <body>
     <nav>
         <a href="index.php">Dashboard</a> |
+        <a href="transactions.php">Transactions</a> |
         <a href="categories.php">Categories</a> |
         <a href="logout.php">Logout</a>
     </nav>
@@ -27,7 +28,7 @@
         </ul>
     <?php endif; ?>
 
-    <form action="categories.php?action=create" method="POST">
+    <form action="category_create.php" method="POST">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
         <div>

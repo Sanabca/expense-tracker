@@ -13,6 +13,7 @@ requireLogin();
 <body>
     <h2>Welcome! You are logged in (User ID: <?= currentUserId() ?>)</h2>
     <p>
+        <a href="transactions.php">Transactions</a> |
         <a href="categories.php">Manage Categories</a> |
         <a href="logout.php">Logout</a>
     </p>
