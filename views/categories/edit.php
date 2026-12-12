@@ -7,42 +7,55 @@ $pageTitle = 'Edit Category - Expense Tracker';
 require __DIR__ . '/../header.php';
 ?>
 
-    <h2>Edit Category</h2>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Edit Category</h4>
+            </div>
+            <div class="card-body">
+                <?php if (!empty($errors)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
-    <?php if (!empty($errors)): ?>
-        <ul style="color: red;">
-            <?php foreach ($errors as $error): ?>
-                <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+                <form action="categories.php?action=edit&id=<?= (int) $categoryId ?>" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
-    <form action="categories.php?action=edit&id=<?= (int) $categoryId ?>" method="POST">
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Category Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            value="<?= htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8') ?>"
+                            maxlength="255"
+                            required
+                        >
+                    </div>
 
-        <div>
-            <label for="name">Category Name</label><br>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="<?= htmlspecialchars($old['name'], ENT_QUOTES, 'UTF-8') ?>"
-                maxlength="255"
-                required
-            >
+                    <div class="mb-3">
+                        <label for="type" class="form-label">Type</label>
+                        <select id="type" name="type" class="form-select" required>
+                            <option value="expense" <?= $old['type'] === 'expense' ? 'selected' : '' ?>>Expense</option>
+                            <option value="income" <?= $old['type'] === 'income' ? 'selected' : '' ?>>Income</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Update Category</button>
+                        <a href="categories.php" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
         </div>
-        <br>
+    </div>
+</div>
 
-        <div>
-            <label for="type">Type</label><br>
-            <select id="type" name="type" required>
-                <option value="expense" <?= $old['type'] === 'expense' ? 'selected' : '' ?>>Expense</option>
-                <option value="income" <?= $old['type'] === 'income' ? 'selected' : '' ?>>Income</option>
-            </select>
-        </div>
-        <br>
-
-        <button type="submit">Update Category</button>
-        <a href="categories.php">Cancel</a>
-    </form>
 <?php require __DIR__ . '/../footer.php'; ?>

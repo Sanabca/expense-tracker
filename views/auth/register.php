@@ -5,70 +5,84 @@
 $pageTitle = 'Register - Expense Tracker';
 require __DIR__ . '/../header.php';
 ?>
-    <h2>Create Account</h2>
 
-    <?php if (!empty($errors)) { ?>
-        <ul style="color: red;">
-            <?php foreach ($errors as $error) { ?>
-                <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
-            <?php } ?>
-        </ul>
-    <?php } ?>
-    
-    <form action="" method="POST">
-        <!-- CSRF Token -->
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Create Account</h4>
+            </div>
+            <div class="card-body">
+                <?php if (!empty($errors)): ?>
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
-        <div>
-            <label for="name">Name</label><br>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                required
-            >
+                <form action="" method="POST">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            value="<?= htmlspecialchars($old['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm Password</label>
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="confirm_password"
+                            name="confirm_password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                </form>
+
+                <p class="mt-3 mb-0 text-center text-muted">
+                    Already have an account? <a href="login.php">Login here</a>
+                </p>
+            </div>
         </div>
-        <br>
+    </div>
+</div>
 
-        <div>
-            <label for="email">Email</label><br>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                required
-            >
-        </div>
-        <br>
-
-        <div>
-            <label for="password">Password</label><br>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                minlength="8"
-                required
-            >
-        </div>
-        <br>
-
-        <div>
-            <label for="confirm_password">Confirm Password</label><br>
-            <input
-                type="password"
-                id="confirm_password"
-                name="confirm_password"
-                minlength="8"
-                required
-            >
-        </div>
-        <br>
-
-        <button type="submit">Register</button>
-    </form>
-     <p>Already have an account? <a href="login.php">Login here</a></p>
-    
 <?php require __DIR__ . '/../footer.php'; ?>
