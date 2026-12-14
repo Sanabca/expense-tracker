@@ -1,4 +1,5 @@
 <?php
+
 /** @var string $csrfToken */
 /** @var array<int, string> $errors */
 /** @var array{email?: string} $old */
@@ -34,8 +35,7 @@ require __DIR__ . '/../header.php';
                             id="email"
                             name="email"
                             value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                            required
-                        >
+                            required>
                     </div>
 
                     <div class="mb-3">
@@ -45,11 +45,14 @@ require __DIR__ . '/../header.php';
                             class="form-control"
                             id="password"
                             name="password"
-                            required
-                        >
+                            required>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100">Login</button>
+                    <hr class="my-3">
+                    <a href="github_login.php" class="btn btn-dark w-100">
+                        Continue with GitHub
+                    </a>
                 </form>
 
                 <p class="mt-3 mb-0 text-center text-muted">
